@@ -1,0 +1,185 @@
+{
+  "component": "calculator",
+  "total_tasks": 7,
+  "estimated_duration_minutes": 120,
+  "questions": [],
+  "tasks": [
+    {
+      "id": "task-001",
+      "title": "Scaffold project structure and semantic HTML markup",
+      "description": "Create the calculator/ directory with all four deliverable files. index.html contains the full semantic markup: a calculator container, a display element, and the button grid exactly as specified (7 8 9 \u00f7 / 4 5 6 \u00d7 / 1 2 3 - / 0 . = + / C DEL). Each button carries a data-attribute identifying its role (e.g. data-number, data-operator, data-equals, data-clear, data-delete) plus an aria-label. index.html links style.css via <link rel=\"stylesheet\"> and loads script.js via <script type=\"module\" src=\"script.js\">. Create style.css and script.js as empty (or minimal) placeholders so downstream tasks can modify them. Create README.md as a placeholder to be filled in task-006.",
+      "depends_on": [],
+      "files_to_create": [
+        "calculator/index.html",
+        "calculator/style.css",
+        "calculator/script.js",
+        "calculator/README.md"
+      ],
+      "files_to_modify": [],
+      "context_files": [],
+      "test_criteria": [
+        "index.html opens in a browser with no console errors",
+        "All 15 required buttons are present (7 8 9 \u00f7 4 5 6 \u00d7 1 2 3 - 0 . = + C DEL) with a data-attribute and aria-label each",
+        "A display element exists above the button grid",
+        "script.js is loaded with type=\"module\" and style.css via <link>",
+        "No inline CSS or inline JavaScript is used"
+      ],
+      "prompt_hints": "Use semantic HTML5. Give the container a stable id (e.g. #calculator) and the display a stable id (e.g. #display) for JS/CSS hooks. Use data-* attributes on buttons to enable event delegation later. The \u00d7 and \u00f7 button labels are the Unicode glyphs; keyboard maps * and / to them (handled in task-005). script.js MUST be loaded as type=\"module\" because task-003/004 use ES module exports. Placeholders for style.css/script.js are intentional \u2014 later tasks depend on these files existing.",
+      "risk_level": "low"
+    },
+    {
+      "id": "task-002",
+      "title": "Style the calculator with CSS Grid and responsive design",
+      "description": "Implement the full visual design in style.css. Use CSS Grid for the button layout: 4 columns for rows 1\u20134, and a bottom row where C spans columns 1\u20132 (grid-column: span 2) and DEL spans columns 3\u20134 (grid-column: span 2). Center the calculator on the page with min-width 320px and max-width 500px, fluid between. Apply the suggested palette (background #f5f5f5, calculator #ffffff, primary buttons #4f46e5, operators #f59e0b, danger/clear #ef4444, text #111827), rounded corners, soft shadows, smooth hover transitions, and active-press animations. The display must right-align text, prevent overflow, and reduce font size for long numbers (e.g. clamp() or overflow handling).",
+      "depends_on": [
+        "task-001"
+      ],
+      "files_to_create": [],
+      "files_to_modify": [
+        "calculator/style.css"
+      ],
+      "context_files": [
+        "calculator/index.html"
+      ],
+      "test_criteria": [
+        "Button grid renders as 4 columns with C spanning columns 1\u20132 and DEL spanning columns 3\u20134",
+        "Layout is centered and stays between 320px and 500px wide; verified at 320px, tablet, and desktop widths",
+        "Suggested color palette applied to primary/operator/danger buttons and backgrounds",
+        "Display right-aligns text and does not overflow with a long number",
+        "Hover and active states are visibly styled with transitions"
+      ],
+      "prompt_hints": "The C/DEL grid span is fixed: C = grid-column: span 2 (columns 1\u20132), DEL = grid-column: span 2 (columns 3\u20134). Use display:grid with grid-template-columns: repeat(4, 1fr). Prevent display overflow via text-overflow/overflow-hidden plus a responsive font-size (clamp or JS-free CSS). Keep :focus-visible styling minimal here; dedicated focus styles are added in task-005.",
+      "risk_level": "low"
+    },
+    {
+      "id": "task-003",
+      "title": "Implement pure calculation logic (calculate, formatNumber)",
+      "description": "In script.js, implement and export the two pure, side-effect-free functions. `export function calculate(previousOperand, operator, currentOperand)` performs +, -, \u00d7, \u00f7 on the two operands and returns a Number \u2014 EXCEPT division by zero, which returns the string 'Error' (the formal sentinel). `export function formatNumber(value)` returns the display string: it passes the sentinel 'Error' through verbatim, and otherwise formats the number to prevent overflow of very long results (e.g. limit significant digits / use locale grouping) while preserving decimals. Both functions must be pure so they are unit-testable in isolation.",
+      "depends_on": [
+        "task-001"
+      ],
+      "files_to_create": [],
+      "files_to_modify": [
+        "calculator/script.js"
+      ],
+      "context_files": [
+        "calculator/index.html"
+      ],
+      "test_criteria": [
+        "calculate(12, '+', 8) === 20; subtraction, multiplication, division return correct numbers",
+        "calculate(10, '\u00f7', 0) returns the string 'Error' (division-by-zero sentinel)",
+        "formatNumber('Error') returns 'Error' verbatim",
+        "formatNumber handles a very long/precise number without producing an overflowing string",
+        "Functions are exported as ES module named exports and have doc comments"
+      ],
+      "prompt_hints": "The division-by-zero sentinel is FORMALLY the string 'Error' (matches display text). calculate() returns 'Error' only for divide-by-zero. Keep these functions free of DOM access and module state so tests can import them directly. Operator tokens are the Unicode glyphs '\u00f7' and '\u00d7' as used on the buttons \u2014 keep the operator representation consistent with task-004. Use strict equality and const/let per code-quality rules.",
+      "risk_level": "medium"
+    },
+    {
+      "id": "task-004",
+      "title": "Implement state machine, input handling, and display wiring",
+      "description": "In script.js, add the module-scoped state object { currentOperand, previousOperand, operator, shouldResetScreen } and the exported functions: appendNumber, chooseOperator, deleteNumber, clear, updateDisplay, plus test-support exports getState() and resetState(). Wire button clicks via event delegation on the grid container. Behaviors: appendNumber prevents multiple decimals and handles leading zeros (0->5 = 5, 5->0 = 50). chooseOperator stores first operand + operator and waits for the second. Equals runs calculate() and displays the result, allowing continued calculations. Handle all specified edge cases (see hints). Guard all DOM wiring (querySelector, event listeners, updateDisplay's document access) behind a `typeof document !== 'undefined'` check so the module can be imported by the Node test runner without a DOM.",
+      "depends_on": [
+        "task-003"
+      ],
+      "files_to_create": [],
+      "files_to_modify": [
+        "calculator/script.js"
+      ],
+      "context_files": [
+        "calculator/index.html",
+        "calculator/style.css"
+      ],
+      "test_criteria": [
+        "Addition, subtraction, multiplication, division work end to end via button clicks",
+        "Continued calculation works: 10 + 5 = 15, then + 5 = 20",
+        "Operator replacement works: pressing an operator then another operator only replaces the stored operator (no calculation, previousOperand unchanged)",
+        "Pressing = with no operator stored is a no-op: display and state unchanged",
+        "DEL on a single-character operand (or '0') resets currentOperand to '0', never an empty string",
+        "Multiple decimal points are ignored (1.2.5 impossible); leading zeros handled (0->5 = 5)",
+        "Division by zero shows 'Error'; shouldResetScreen becomes true whenever currentOperand === 'Error', and the next number input starts fresh",
+        "getState()/resetState() are exported and reflect/reset the state object"
+      ],
+      "prompt_hints": "State transition rules (authoritative from QA review): (1) Division-by-zero: calculate() returns 'Error'; updateDisplay renders it verbatim; set shouldResetScreen = true whenever currentOperand === 'Error', and reset on next number input. (2) '=' with no operator stored: no-op \u2014 do not modify state or display. (3) DEL when currentOperand is a single character or '0': fall back to '0', not ''. (4) Double-operator: when chooseOperator is called while shouldResetScreen is true and no second operand has been entered, ONLY replace the stored operator \u2014 do not perform a calculation and do not re-set previousOperand. Use event delegation on the grid container reading data-* attributes. updateDisplay should call formatNumber. Encapsulate state in a module-scoped object; expose getState/resetState purely for test support. Keep DOM access guarded so `import` in Node doesn't throw.",
+      "risk_level": "high"
+    },
+    {
+      "id": "task-005",
+      "title": "Add keyboard support and focus styles",
+      "description": "Add `export function handleKeyboardInput(event)` and register a keydown listener (guarded behind the DOM check) in script.js. Map keys to actions: 0\u20139 and '.' append; '+' '-' choose those operators; '*' maps to \u00d7 and '/' maps to \u00f7; Enter (and '=') triggers equals; Backspace triggers DEL; Escape triggers Clear. In style.css add :focus-visible styles so buttons show a clear keyboard focus ring, and ensure buttons are reachable via Tab order.",
+      "depends_on": [
+        "task-004"
+      ],
+      "files_to_create": [],
+      "files_to_modify": [
+        "calculator/script.js",
+        "calculator/style.css"
+      ],
+      "context_files": [
+        "calculator/index.html"
+      ],
+      "test_criteria": [
+        "Typing digits, '.', operators, Enter, Backspace, and Escape drives the calculator identically to clicking",
+        "'*' produces \u00d7 and '/' produces \u00f7",
+        "Buttons show a visible :focus-visible ring and are reachable via Tab",
+        "handleKeyboardInput is exported and unit-testable with a synthetic {key} object",
+        "No default browser behavior interferes (e.g. '/' quick-find) \u2014 preventDefault where appropriate"
+      ],
+      "prompt_hints": "Keyboard shortcuts required by spec: 0-9, + - * /, Enter, Backspace, Escape, '.'. handleKeyboardInput should accept an object with a `key` property so tests can call it without a real KeyboardEvent. Route through the same functions used by click handlers (appendNumber/chooseOperator/etc.) to avoid duplicate logic. Add :focus-visible (not plain :focus) styles for accessibility.",
+      "risk_level": "medium"
+    },
+    {
+      "id": "task-006",
+      "title": "Write README.md documentation",
+      "description": "Fill in calculator/README.md: project overview, feature list, how to run (open index.html in a browser \u2014 static site, no build step), how to run the tests (node --test calculator/tests/, Node \u226518), keyboard shortcuts reference, project structure, and browser support. Keep it concise and production-ready.",
+      "depends_on": [
+        "task-004",
+        "task-005"
+      ],
+      "files_to_create": [],
+      "files_to_modify": [
+        "calculator/README.md"
+      ],
+      "context_files": [
+        "calculator/index.html",
+        "calculator/script.js",
+        "calculator/package.json"
+      ],
+      "test_criteria": [
+        "README documents how to open the app and how to run tests (node --test)",
+        "Keyboard shortcuts are listed",
+        "Project structure section matches the actual files",
+        "No broken references to files that do not exist"
+      ],
+      "prompt_hints": "State clearly that this is a static site \u2014 no build tooling. Tests run with `node --test calculator/tests/` and require Node \u226518. Document the keyboard map from task-005.",
+      "risk_level": "low"
+    },
+    {
+      "id": "task-007",
+      "title": "Add test infrastructure and unit tests",
+      "description": "Create calculator/package.json with {\"type\": \"module\"} so the ES-module script.js can be imported, and add a \"test\" script that runs `node --test calculator/tests/`. Create calculator/tests/calculator.test.js using the built-in node:test + node:assert (no external dependencies). Tests import the exported functions from ../script.js and cover: the four operations, division-by-zero -> 'Error', formatNumber pass-through and long-number formatting, decimal-point guarding, leading-zero handling, DEL-to-'0' fallback, '=' no-op with no operator, operator replacement, and keyboard routing via handleKeyboardInput. Use getState()/resetState() to arrange and assert state between cases.",
+      "depends_on": [
+        "task-003",
+        "task-004",
+        "task-005"
+      ],
+      "files_to_create": [
+        "calculator/package.json",
+        "calculator/tests/calculator.test.js"
+      ],
+      "files_to_modify": [],
+      "context_files": [
+        "calculator/script.js"
+      ],
+      "test_criteria": [
+        "`node --test calculator/tests/` runs and all tests pass with Node \u226518",
+        "Importing ../script.js under Node does not throw (DOM access is guarded)",
+        "Tests assert division-by-zero returns 'Error' and formatNumber('Error') === 'Error'",
+        "Tests cover DEL-to-'0', '=' no-op, operator replacement, and decimal guarding",
+        "No external/npm dependencies are added beyond Node's built-ins"
+      ],
+      "prompt_hints": "This task satisfies the authoritative QA decision: create calculator/package.json ({\"type\":\"module\"}) and register `node --test calculator/tests/` as the test command; test files live under calculator/tests/, no npm install needed beyond Node \u226518. Use `import { test } from 'node:test'` and `import assert from 'node:assert/strict'`. Import pure functions (calculate, formatNumber) and state functions (appendNumber, chooseOperator, deleteNumber, clear, getState, resetState, handleKeyboardInput) from ../script.js. Because script.js guards DOM wiring behind `typeof document !== 'undefined'`, the import is safe in Node. Reset state with resetState() in a beforeEach/at the top of each test.",
+      "risk_level": "medium"
+    }
+  ]
+}
