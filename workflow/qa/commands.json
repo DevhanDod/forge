@@ -1,0 +1,5 @@
+{
+  "build": "",
+  "test": "node --test calculator/tests/",
+  "lint": ""
+}

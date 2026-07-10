@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "minor",
+    "task_id": "task-005",
+    "issue": "task-005.md has an empty 'Files to Modify' metadata section even though the task description explicitly names calculator/script.js and calculator/style.css as files to be modified. Tooling that reads the Files to Modify section from the .md will see no files and could skip dependency tracking or conflict detection for those files.",
+    "suggestion": "Populate the 'Files to Modify' section in task-005.md with: calculator/script.js, calculator/style.css — matching what the description already states."
+  },
+  {
+    "severity": "minor",
+    "task_id": "task-006",
+    "issue": "task-006 lists calculator/package.json in its context_files but depends only on task-004 and task-005. calculator/package.json is not created until task-007, which depends on task-006 (transitively). If the builder tries to read context files before running a task, it will not find calculator/package.json.",
+    "suggestion": "Either (a) add task-007 to task-006's depends_on (breaking the current ordering), or (b) remove calculator/package.json from task-006's context_files since the README can be written without reading that file."
+  },
+  {
+    "severity": "minor",
+    "task_id": "task-007",
+    "issue": "task-007 creates calculator/tests/calculator.test.js, but the QA Test Planner is also responsible for authoring that file (written before the build). If task-007 runs and overwrites the QA-authored test file, the authoritative test contract is lost and replaced with a potentially different set of tests.",
+    "suggestion": "Scope task-007 to only create calculator/package.json (the build-infrastructure piece). Since the QA Test Planner writes calculator/tests/calculator.test.js before the build, task-007 should skip creating it if the file already exists, or be re-described as 'verify / complement existing tests only'."
+  }
+]
