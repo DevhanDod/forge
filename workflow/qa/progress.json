@@ -1,0 +1,22 @@
+{
+  "phase": "done",
+  "review": {
+    "task-001": "done",
+    "task-002": "done",
+    "task-003": "done",
+    "task-004": "done",
+    "task-005": "done",
+    "task-006": "done",
+    "task-007": "done"
+  },
+  "cross_review": "done",
+  "tests": {
+    "task-001": "done",
+    "task-002": "done",
+    "task-003": "done",
+    "task-004": "done",
+    "task-005": "done",
+    "task-006": "done",
+    "task-007": "done"
+  }
+}
