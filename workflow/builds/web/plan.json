@@ -1,0 +1,193 @@
+{
+  "component": "water-bottle-website",
+  "total_tasks": 7,
+  "estimated_duration_minutes": 120,
+  "questions": [],
+  "tasks": [
+    {
+      "id": "task-001",
+      "title": "Scaffold project structure and Jest test infrastructure",
+      "description": "Create the water-bottle-website component folder with its asset directory tree and the JavaScript test infrastructure. Add a package.json and jest.config.js so that `npm test` runs a Jest suite against the component's ES modules. Create the assets folder skeleton (images, icons, logo) with .gitkeep placeholders, and the tests directory. This is the foundation every other task builds on. No page content yet.",
+      "depends_on": [],
+      "files_to_create": [
+        "water-bottle-website/package.json",
+        "water-bottle-website/jest.config.js",
+        "water-bottle-website/tests/.gitkeep",
+        "water-bottle-website/assets/images/.gitkeep",
+        "water-bottle-website/assets/icons/.gitkeep",
+        "water-bottle-website/assets/logo/.gitkeep"
+      ],
+      "files_to_modify": [],
+      "context_files": [
+        "calculator/package.json",
+        "calculator/tests/calculator.test.js",
+        "CLAUDE.md"
+      ],
+      "test_criteria": [
+        "`npm install` completes cleanly in water-bottle-website/",
+        "`npm test` runs Jest and exits successfully (passWithNoTests acceptable for this task)",
+        "jest.config.js sets testEnvironment to 'jsdom' so DOM-dependent tests can run",
+        "package.json declares \"type\": \"module\" and a \"test\": \"jest\" script"
+      ],
+      "prompt_hints": "Mirror the existing calculator/ component conventions (sibling folder at repo root, ES modules + Jest, tests under <component>/tests). Per the operator rules this is a static site with no bundler, so the browser loads script.js via <script type=\"module\">, and Jest imports the same named exports directly. Set jest testEnvironment to jsdom (may require the jest-environment-jsdom devDependency depending on Jest version). Keep the site itself dependency-free (vanilla JS only); Jest and jsdom are dev-only tooling.",
+      "risk_level": "low"
+    },
+    {
+      "id": "task-002",
+      "title": "Build index.html semantic structure with all sections and SEO meta",
+      "description": "Create index.html containing every required section with semantic HTML5 and SEO metadata. Sections: sticky navbar (logo, Home/Features/Gallery/Reviews/Pricing/Contact links, Buy Now button, hamburger toggle), hero, 6-card features grid, product gallery, product specifications (two-column), 'Why Choose' four cards, at least three customer reviews, pricing card, FAQ accordion, contact form (non-functional), and footer. Add anchor ids matching nav links, a back-to-top button, alt text on every image placeholder, and aria-labels where appropriate. Link style.css and load script.js as a module.",
+      "depends_on": [
+        "task-001"
+      ],
+      "files_to_create": [
+        "water-bottle-website/index.html"
+      ],
+      "files_to_modify": [],
+      "context_files": [
+        "calculator/index.html"
+      ],
+      "test_criteria": [
+        "HTML is well-formed and validates (no unclosed tags, single H1 in hero)",
+        "Contains section elements with ids: home, features, gallery, reviews, pricing, contact (matching nav links)",
+        "Includes <title>, meta description, viewport meta, favicon placeholder, and Open Graph tags",
+        "Every <img> has an alt attribute; hamburger/back-to-top controls have aria-labels",
+        "Heading hierarchy is H1 -> H2 -> H3 with no skipped levels",
+        "Links style.css and loads script.js with type=\"module\""
+      ],
+      "prompt_hints": "Use semantic landmarks: <header>/<nav>, <main>, <section>, <footer>. Use stable class and id names JS will hook into (e.g. .navbar, .nav-toggle, .nav-menu, .faq-item, .faq-question, .back-to-top, .reveal). No inline CSS or inline JS. Reference placeholder images from assets/ (e.g. assets/images/hero.png). Add loading=\"lazy\" to gallery images. Include the six example features, five spec rows, and three testimonials from the spec so downstream styling has real content.",
+      "risk_level": "medium"
+    },
+    {
+      "id": "task-003",
+      "title": "Establish CSS foundation: variables, typography, base styles",
+      "description": "Create style.css with the design-system foundation. Define CSS custom properties in :root for the full color palette (primary #2563EB, secondary #0EA5A4, accent #38BDF8, background #F8FAFC, text #0F172A, light gray #E2E8F0, success #22C55E) plus spacing/radius/shadow tokens. Import a modern Google Font (Poppins/Inter/Manrope). Add a base reset, box-sizing, the typography scale (hero 48\u201364px, section titles 32\u201340px, body 16\u201318px, buttons 16px), and container/utility classes. No component-specific layout yet.",
+      "depends_on": [
+        "task-002"
+      ],
+      "files_to_create": [],
+      "files_to_modify": [
+        "water-bottle-website/style.css"
+      ],
+      "context_files": [
+        "water-bottle-website/index.html",
+        "calculator/style.css"
+      ],
+      "test_criteria": [
+        "style.css defines all palette colors as CSS variables in :root",
+        "A Google Font is imported and applied to the body",
+        "Typography sizes match the spec hierarchy",
+        "No inline styles; page renders with correct base colors and fonts when opened in a browser"
+      ],
+      "prompt_hints": "style.css does not exist yet, so this task creates the file even though it is listed under files_to_modify for the component (create it if absent). Use rem-based typography with clamp() for fluid hero/section sizing to support responsive typography later. Keep tokens semantic (--color-primary, --radius-lg, --shadow-md) so component styles reference variables, not raw hex. Prefer preconnect + Google Fonts <link> in index.html or @import at the top of style.css.",
+      "risk_level": "low"
+    },
+    {
+      "id": "task-004",
+      "title": "Style all sections with responsive layout and animations",
+      "description": "Extend style.css with component styling for every section: sticky navbar + mobile hamburger menu, hero layout, features CSS Grid (6 cards), responsive product gallery with hover scale/shadow transitions, two-column specifications, Why-Choose cards, review cards, pricing card, FAQ accordion open/closed states, contact form, and footer. Add responsive breakpoints at 1200px, 992px, 768px, and 576px (including flexible layouts and responsive typography). Add subtle CSS animations (fade-in, slide-up keyframes, button/card hover, smooth scrolling) and visible focus states for accessibility.",
+      "depends_on": [
+        "task-003"
+      ],
+      "files_to_create": [],
+      "files_to_modify": [
+        "water-bottle-website/style.css"
+      ],
+      "context_files": [
+        "water-bottle-website/index.html",
+        "water-bottle-website/style.css"
+      ],
+      "test_criteria": [
+        "Layout uses Flexbox and CSS Grid (features section uses grid)",
+        "Media queries exist for 1200px, 992px, and 768px and 576px",
+        "Gallery images show scale + shadow on hover via transitions",
+        "Mobile hamburger menu styling hides/shows the nav menu below 768px",
+        ".reveal elements have a hidden->visible animation the JS can toggle",
+        "Interactive elements have visible :focus-visible states; no horizontal overflow on mobile"
+      ],
+      "prompt_hints": "Define a .reveal / .reveal.visible pattern (opacity + translateY transition) that task-005's IntersectionObserver toggles. Style .faq-item so an .open/.active class expands the answer (use max-height transition or grid rows). Use html { scroll-behavior: smooth }. Respect prefers-reduced-motion by gating non-essential animations. Keep the CSS organized by section with comments and avoid duplicate rules.",
+      "risk_level": "medium"
+    },
+    {
+      "id": "task-005",
+      "title": "Implement modular JavaScript interactivity as ES module exports",
+      "description": "Create script.js implementing all required behaviors as named ES module exports: toggleMenu(), closeMenu(), smoothScroll(), toggleFAQ(), handleScroll(), updateActiveNav(), scrollToTop(), plus scroll-reveal animation using IntersectionObserver, sticky navbar behavior, back-to-top button visibility, and active-nav highlighting on scroll. Wire up event listeners in an exported init() that runs on DOMContentLoaded. Expose a getState() (or equivalent) that returns observable internal state (menu open/closed, active nav id, open FAQ items) so tests can assert behavior without the browser.",
+      "depends_on": [
+        "task-002"
+      ],
+      "files_to_create": [],
+      "files_to_modify": [
+        "water-bottle-website/script.js"
+      ],
+      "context_files": [
+        "water-bottle-website/index.html",
+        "calculator/script.js"
+      ],
+      "test_criteria": [
+        "Exports named functions: toggleMenu, closeMenu, smoothScroll, toggleFAQ, handleScroll, updateActiveNav, scrollToTop, init, getState",
+        "toggleMenu/closeMenu update DOM classes and the state returned by getState()",
+        "toggleFAQ expands/collapses the targeted FAQ item and reflects it in getState()",
+        "Scroll reveal uses IntersectionObserver; back-to-top toggles visibility on scroll",
+        "No uncaught errors when init() runs against the real index.html DOM"
+      ],
+      "prompt_hints": "Per the operator rules use ES module named exports (no IIFE) and a getState() for test observability. script.js does not exist yet; create it if absent. Query DOM elements inside init() (not at module top level) so importing the module in jsdom without a DOM does not throw. Guard IntersectionObserver usage for environments where it is undefined (jsdom) so tests of the pure functions still run. Keep state in a module-scoped object returned by getState(). Use event delegation / efficient listeners and avoid unnecessary global variables.",
+      "risk_level": "medium"
+    },
+    {
+      "id": "task-006",
+      "title": "Write Jest tests for JavaScript interactivity",
+      "description": "Add a Jest test suite under water-bottle-website/tests that loads the index.html DOM into jsdom and exercises the exported functions from script.js. Cover: menu toggle/close updates state and classes, FAQ accordion expand/collapse, active-nav update logic, back-to-top visibility toggling via handleScroll, and scrollToTop behavior. Assert against getState() and DOM changes. Ensure `npm test` runs the suite green.",
+      "depends_on": [
+        "task-001",
+        "task-005"
+      ],
+      "files_to_create": [
+        "water-bottle-website/tests/script.test.js"
+      ],
+      "files_to_modify": [],
+      "context_files": [
+        "water-bottle-website/script.js",
+        "water-bottle-website/index.html",
+        "water-bottle-website/jest.config.js",
+        "calculator/tests/calculator.test.js"
+      ],
+      "test_criteria": [
+        "`npm test` runs and all tests pass",
+        "Tests import named exports from script.js via ES module syntax",
+        "Tests load the real index.html markup into jsdom (or a representative fixture) before calling init()",
+        "toggleMenu, toggleFAQ, updateActiveNav, and back-to-top visibility are each asserted via getState() and/or DOM state",
+        "Test files live under water-bottle-website/tests"
+      ],
+      "prompt_hints": "Read index.html with Node's fs and set document.body.innerHTML (or use jsdom) to build the DOM fixture, then call init(). Mock IntersectionObserver on global if script.js references it during init. Stub window.scrollTo and window.scrollY when testing handleScroll/scrollToTop. Follow the assertion style of calculator/tests/calculator.test.js.",
+      "risk_level": "medium"
+    },
+    {
+      "id": "task-007",
+      "title": "Write README.md documentation",
+      "description": "Create README.md documenting the water bottle landing page: project overview, tech stack (HTML5/CSS3/vanilla ES6+ JavaScript, no frameworks), project structure, how to view the site locally, how to run tests (`npm install` then `npm test`), the JavaScript feature/function overview, accessibility and SEO notes, and deployment guidance for static hosts (GitHub Pages, Netlify, Vercel).",
+      "depends_on": [
+        "task-002",
+        "task-004",
+        "task-005",
+        "task-006"
+      ],
+      "files_to_create": [
+        "water-bottle-website/README.md"
+      ],
+      "files_to_modify": [],
+      "context_files": [
+        "water-bottle-website/index.html",
+        "water-bottle-website/script.js",
+        "water-bottle-website/package.json",
+        "calculator/README.md"
+      ],
+      "test_criteria": [
+        "README documents project structure matching the actual files",
+        "Includes accurate local-run and `npm test` instructions",
+        "Lists the JS features/functions and deployment steps for a static host",
+        "No references to frameworks the spec forbids"
+      ],
+      "prompt_hints": "Match the tone/structure of calculator/README.md. Note that the site is a pure static site (open index.html or serve the folder) while Jest/jsdom are dev-only tooling for tests. Mention accessibility (semantic HTML, alt text, focus states) and SEO (title, meta description, Open Graph) features already implemented.",
+      "risk_level": "low"
+    }
+  ]
+}
