@@ -1,0 +1,301 @@
+/* ==========================================================================
+   Calculator — style.css
+   Modern, responsive calculator layout using CSS Grid.
+   Supports Desktop, Tablet, and Mobile (min-width: 320px, max-width: 500px).
+   ========================================================================== */
+
+/* ── Reset & Box Model ──────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Page Layout ────────────────────────────────────────────────────────── */
+body {
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  /* Prevent content from jumping on mobile when keyboard opens */
+  min-height: 100dvh;
+  padding: 16px;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    sans-serif;
+}
+
+main {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Calculator Container ───────────────────────────────────────────────── */
+#calculator {
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 20px 40px -4px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  /* Fluid between 320 px and 500 px; never wider than the viewport */
+  width: min(500px, 100%);
+  min-width: 320px;
+}
+
+/* ── Display ────────────────────────────────────────────────────────────── */
+#display {
+  background-color: #1f2937;
+  padding: 24px 24px 16px;
+  text-align: right;
+  /* Reserve enough height to avoid layout shift when the secondary line appears */
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 6px;
+  overflow: hidden;
+}
+
+/* Secondary line: shows the pending operand + operator, e.g. "12 +" */
+#previous-operand {
+  color: #9ca3af;
+  /* Fluid font-size: never below 0.75 rem, grows with viewport */
+  font-size: clamp(0.75rem, 3vw, 1rem);
+  font-weight: 400;
+  min-height: 1.25em;   /* Reserve space so the layout doesn't jump */
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+/* Primary line: current input or computed result */
+#current-operand {
+  color: #f9fafb;
+  /* Fluid font-size: large on desktop, smaller on narrow viewports */
+  font-size: clamp(1.75rem, 9vw, 2.5rem);
+  font-weight: 300;
+  letter-spacing: -0.5px;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+  /* Smooth transition when JS changes font-size for long numbers */
+  transition: font-size 0.1s ease;
+}
+
+/* ── Button Grid ────────────────────────────────────────────────────────── */
+#buttons {
+  display: grid;
+  /* 4 equal columns for the main rows */
+  grid-template-columns: repeat(4, 1fr);
+  /* 1 px gap doubles as hairline grid lines (gap background = border color) */
+  gap: 1px;
+  background-color: #e5e7eb;
+}
+
+/* ── Base Button ────────────────────────────────────────────────────────── */
+#buttons button {
+  background-color: #ffffff;
+  border: none;
+  color: #111827;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: clamp(1rem, 4.5vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1;
+  /* Generous touch-target height */
+  padding: 22px 4px;
+  /* GPU-accelerated transitions for smooth hover/active feedback */
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease,
+    transform 0.08s ease;
+  /* Prevent text selection on repeated taps */
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  /* Force focus outline through :focus-visible below */
+  outline: none;
+}
+
+/* Hover — subtle background lift */
+#buttons button:hover {
+  background-color: #f3f4f6;
+}
+
+/* Active / press — slight shrink to simulate a physical click */
+#buttons button:active {
+  background-color: #e5e7eb;
+  transform: scale(0.92);
+}
+
+/* Focus-visible — keyboard and assistive technology navigation ring */
+#buttons button:focus-visible {
+  outline: 3px solid #4f46e5;
+  outline-offset: -3px;
+  /* Lift above neighbours so the ring isn't clipped by the grid gap */
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Digit & Decimal Buttons ────────────────────────────────────────────── */
+/* data-number covers 0–9 and the decimal point "." */
+#buttons button[data-number] {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+#buttons button[data-number]:hover {
+  background-color: #f9fafb;
+}
+
+#buttons button[data-number]:active {
+  background-color: #f3f4f6;
+}
+
+/* ── Operator Buttons  (+  −  ×  ÷) ────────────────────────────────────── */
+#buttons button[data-operator] {
+  background-color: #fffbeb;
+  color: #92400e;
+}
+
+#buttons button[data-operator]:hover {
+  background-color: #fef3c7;
+}
+
+#buttons button[data-operator]:active {
+  background-color: #fde68a;
+  transform: scale(0.92);
+}
+
+/* ── Equals Button ──────────────────────────────────────────────────────── */
+#buttons button[data-equals] {
+  background-color: #4f46e5;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+#buttons button[data-equals]:hover {
+  background-color: #4338ca;
+}
+
+#buttons button[data-equals]:active {
+  background-color: #3730a3;
+  transform: scale(0.92);
+}
+
+#buttons button[data-equals]:focus-visible {
+  outline-color: #c7d2fe;
+}
+
+/* ── Clear Button (C) — spans columns 1–2 ──────────────────────────────── */
+#buttons button[data-clear] {
+  background-color: #fff1f2;
+  color: #991b1b;
+  /* Specification: C occupies grid columns 1 and 2 */
+  grid-column: span 2;
+}
+
+#buttons button[data-clear]:hover {
+  background-color: #fee2e2;
+}
+
+#buttons button[data-clear]:active {
+  background-color: #fecaca;
+  transform: scale(0.96);
+}
+
+/* ── Delete Button (DEL) — spans columns 3–4 ───────────────────────────── */
+#buttons button[data-delete] {
+  background-color: #fff1f2;
+  color: #991b1b;
+  /* Specification: DEL occupies grid columns 3 and 4 */
+  grid-column: span 2;
+}
+
+#buttons button[data-delete]:hover {
+  background-color: #fee2e2;
+}
+
+#buttons button[data-delete]:active {
+  background-color: #fecaca;
+  transform: scale(0.96);
+}
+
+/* ── Keyboard-press visual flash ────────────────────────────────────────── */
+/*
+ * `.key-active` is added/removed programmatically by flashButton() inside
+ * handleKeyboardInput() so that keyboard users see the same press animation
+ * that mouse/touch users receive via the native `:active` pseudo-class.
+ *
+ * Each variant inherits the same pressed colour as its `:active` rule so the
+ * two input modalities feel identical.
+ */
+
+/* Default (digit) buttons */
+#buttons button.key-active {
+  background-color: #e5e7eb;
+  transform: scale(0.92);
+}
+
+/* Digit/decimal variant */
+#buttons button[data-number].key-active {
+  background-color: #f3f4f6;
+}
+
+/* Operator buttons */
+#buttons button[data-operator].key-active {
+  background-color: #fde68a;
+  transform: scale(0.92);
+}
+
+/* Equals button */
+#buttons button[data-equals].key-active {
+  background-color: #3730a3;
+  transform: scale(0.92);
+}
+
+/* Clear and Delete buttons */
+#buttons button[data-clear].key-active,
+#buttons button[data-delete].key-active {
+  background-color: #fecaca;
+  transform: scale(0.96);
+}
+
+/* ── Responsive Adjustments ─────────────────────────────────────────────── */
+@media (max-width: 360px) {
+  #display {
+    padding: 16px 16px 12px;
+    min-height: 88px;
+  }
+
+  #buttons button {
+    padding: 18px 4px;
+  }
+}
+
+/* ── Reduced-Motion Support ─────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  #buttons button,
+  #current-operand {
+    transition: none;
+  }
+
+  #buttons button:active {
+    transform: none;
+  }
+}
