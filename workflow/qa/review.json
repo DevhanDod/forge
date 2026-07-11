@@ -16,5 +16,53 @@
     "task_id": "task-007",
     "issue": "task-007 creates calculator/tests/calculator.test.js, but the QA Test Planner is also responsible for authoring that file (written before the build). If task-007 runs and overwrites the QA-authored test file, the authoritative test contract is lost and replaced with a potentially different set of tests.",
     "suggestion": "Scope task-007 to only create calculator/package.json (the build-infrastructure piece). Since the QA Test Planner writes calculator/tests/calculator.test.js before the build, task-007 should skip creating it if the file already exists, or be re-described as 'verify / complement existing tests only'."
+  },
+  {
+    "severity": "minor",
+    "task_id": "task-001",
+    "issue": "[web] package.json declares 'type':'module' and 'test':'jest', but Jest does not handle native ESM with that script alone on Node 20. Running plain 'jest' against ES-module sources raises a SyntaxError on import/export unless the test script uses NODE_OPTIONS=--experimental-vm-modules or an equivalent Babel transform is configured.",
+    "suggestion": "Set the test script to 'node --experimental-vm-modules node_modules/.bin/jest' (or add an experimentalVmModules:true flag once Jest exposes it stably), and document this in jest.config.js comments."
+  },
+  {
+    "severity": "minor",
+    "task_id": "task-001",
+    "issue": "[web] The Test Criteria say 'passWithNoTests acceptable for this task' but do not specify where to configure it. Omitting it causes 'jest' to exit non-zero when the tests/ directory contains only .gitkeep, breaking the task's own criterion that 'npm test exits successfully'.",
+    "suggestion": "Add '--passWithNoTests' to the Jest CLI call in the test script, or set 'passWithNoTests: true' in jest.config.js."
+  },
+  {
+    "severity": "minor",
+    "task_id": "task-002",
+    "issue": "[web] Test Criteria verify section ids only for the 6 nav-linked sections (home, features, gallery, reviews, pricing, contact). The spec defines 11 sections total; the remaining five (specs, why-choose, faq, and sub-sections) also need anchor ids so the JS smooth-scroll and active-nav logic can address them.",
+    "suggestion": "Extend the HTML test criteria to verify that sections #specs (or #specifications), #why-choose, and #faq also carry id attributes matching their in-page content."
+  },
+  {
+    "severity": "minor",
+    "task_id": "task-005",
+    "issue": "[web] The getState() return shape is not formally specified: field names for menu state, active section id, open FAQ items, and back-to-top visibility are left to the builder. Task-006 tests must use the same field names, creating an implicit contract that can diverge silently.",
+    "suggestion": "Add an explicit getState() shape to task-005's Test Criteria, e.g.: { menuOpen: boolean, activeSectionId: string, openFaqItems: string[], backToTopVisible: boolean }."
+  },
+  {
+    "severity": "minor",
+    "task_id": "task-005",
+    "issue": "[web] The signatures of toggleFAQ(), smoothScroll(), and updateActiveNav() are unspecified (argument type and count). Task-006 tests must call these functions correctly. Ambiguity risks a mismatch between builder and tester assumptions.",
+    "suggestion": "Document expected signatures in task-005's Test Criteria: e.g., toggleFAQ(itemElement: HTMLElement), smoothScroll(targetId: string), updateActiveNav() (no args, reads window.scrollY)."
+  },
+  {
+    "severity": "blocking",
+    "task_id": "task-006",
+    "issue": "[web] Task-006 creates water-bottle-website/tests/script.test.js. The QA Test Planner also authors that exact file (Phase 3 of the QA process) before the build runs. If the builder executes task-006, it will overwrite the authoritative QA-authored test contract with the builder's own version, invalidating the pre-build test specification.",
+    "suggestion": "Redefine task-006 as 'verify / complement existing tests only': the builder should check whether tests/script.test.js already exists and skip creating it if so, or restrict task-006 to adding test helpers/fixtures that do not overwrite the main test file."
+  },
+  {
+    "severity": "minor",
+    "task_id": "cross_review",
+    "issue": "[web] The '.reveal / .reveal.visible' CSS class contract is defined in task-004 (CSS pattern) and consumed by task-005 (IntersectionObserver adds .visible). The exact class names are implicit and not cross-referenced between the two tasks. A builder could use '.active', '.shown', or any other name in one task without updating the other.",
+    "suggestion": "Add a formal note to both task-004 and task-005 that the JS-toggled class must be '.visible' appended to elements with class '.reveal', and verify the class name appears in both the CSS selector and the JS classList.add call."
+  },
+  {
+    "severity": "minor",
+    "task_id": "cross_review",
+    "issue": "[web] The hamburger-menu CSS class names (.nav-toggle, .nav-menu) are introduced in task-002's Implementation Notes, referenced in task-004's CSS, and used in task-005's JS. This three-way implicit contract is not formally specified anywhere, so a builder can use inconsistent names across tasks without a clear spec violation.",
+    "suggestion": "Add an explicit class-name glossary to task-001 or a shared design token note, listing the canonical DOM class names that JS and CSS both reference: .navbar, .nav-toggle, .nav-menu, .faq-item, .faq-question, .back-to-top, .reveal."
   }
 ]
