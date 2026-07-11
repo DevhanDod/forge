@@ -2261,7 +2261,7 @@ a.contact-info-value:hover {
                       transform  var(--transition-base);
   }
 
-  .nav-menu.active {
+  .nav-menu.open {
     opacity:        1;
     pointer-events: auto;
     transform:      translateY(0);

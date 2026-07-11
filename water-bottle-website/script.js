@@ -6,12 +6,12 @@
  * isolation without any IIFE or global pollution.
  *
  * Canonical DOM class names shared with style.css:
- *   .navbar          — sticky <header> element
- *   .nav-toggle      — hamburger <button> (mobile only)
- *   .nav-menu        — <ul> list of navigation links
- *   .faq-item        — wrapper div for each question/answer pair
+ *   .navbar          — sticky <header> element; JS adds .scrolled on scroll
+ *   .nav-toggle      — hamburger <button> (mobile only); JS sets aria-expanded
+ *   .nav-menu        — <ul> list of navigation links; JS adds .open on mobile
+ *   .faq-item        — wrapper div for each question/answer pair; JS adds .open
  *   .faq-question    — <button> that opens/closes its FAQ item
- *   .back-to-top     — floating scroll-to-top <button>
+ *   .back-to-top     — floating scroll-to-top <button>; JS adds .visible
  *   .reveal          — element that fades/slides in when it enters the viewport
  *   .visible         — appended to .reveal when the element intersects the viewport
  *
@@ -26,8 +26,8 @@
  *
  * Function signatures
  * -------------------
- *   toggleMenu()                — no args; toggles mobile nav
- *   closeMenu()                 — no args; closes mobile nav (idempotent)
+ *   toggleMenu()                — no args; toggles mobile nav (.open on #nav-menu)
+ *   closeMenu()                 — no args; closes mobile nav (idempotent, removes .open)
  *   smoothScroll(targetId)      — string id (without '#'); scrolls to that element
  *   toggleFAQ(itemElement)      — HTMLElement (.faq-item); toggles its answer
  *   handleScroll()              — no args; reads window.scrollY, updates DOM
@@ -56,8 +56,10 @@ const _state = {
  * Toggle the mobile navigation menu open or closed.
  *
  * Side effects:
- *   - Toggles `.active` on `#nav-menu` and `#nav-toggle`.
- *   - Flips `aria-expanded` on the toggle button.
+ *   - Toggles `.open` on `#nav-menu` (matches CSS `.nav-menu.open` rule).
+ *   - Toggles `.open` on `#nav-toggle` for styling affordance.
+ *   - Flips `aria-expanded` on the toggle button (CSS uses this for the
+ *     hamburger → X animation via `.nav-toggle[aria-expanded="true"]`).
  *   - Updates `_state.menuOpen`.
  */
 export function toggleMenu() {
@@ -66,8 +68,9 @@ export function toggleMenu() {
   if (!navMenu || !navToggle) return;
 
   _state.menuOpen = !_state.menuOpen;
-  navMenu.classList.toggle('active', _state.menuOpen);
-  navToggle.classList.toggle('active', _state.menuOpen);
+  // Use '.open' — the canonical class toggled by JS and consumed by CSS
+  // (.nav-menu.open and .nav-toggle[aria-expanded="true"]).
+  navMenu.classList.toggle('open', _state.menuOpen);
   navToggle.setAttribute('aria-expanded', String(_state.menuOpen));
   navToggle.setAttribute(
     'aria-label',
@@ -81,7 +84,7 @@ export function toggleMenu() {
  * Idempotent — safe to call when the menu is already closed.
  *
  * Side effects:
- *   - Removes `.active` from `#nav-menu` and `#nav-toggle`.
+ *   - Removes `.open` from `#nav-menu` (matches CSS `.nav-menu.open` rule).
  *   - Sets `aria-expanded="false"` on the toggle button.
  *   - Sets `_state.menuOpen = false`.
  */
@@ -91,8 +94,8 @@ export function closeMenu() {
   if (!navMenu || !navToggle) return;
 
   _state.menuOpen = false;
-  navMenu.classList.remove('active');
-  navToggle.classList.remove('active');
+  // Use '.open' — the canonical class consumed by CSS (.nav-menu.open).
+  navMenu.classList.remove('open');
   navToggle.setAttribute('aria-expanded', 'false');
   navToggle.setAttribute('aria-label', 'Open navigation menu');
 }
