@@ -405,46 +405,97 @@ export function deleteNumber() {
 // ─── Keyboard Input Handler ───────────────────────────────────────────────────
 
 /**
+ * Briefly applies a `.key-active` CSS class to the calculator button
+ * identified by `selector`, giving keyboard users the same visual press
+ * feedback that mouse/touch users receive via the `:active` pseudo-class.
+ *
+ * The class is removed after 100 ms — matching the CSS `transform` transition
+ * duration — to simulate a momentary button press animation.
+ *
+ * No-op when `document` is not defined (Node.js test environment).
+ *
+ * @param {string} selector - CSS attribute selector fragment for the target
+ *   button inside `#buttons`, e.g. `'[data-number="5"]'` or `'[data-operator="+"]'`.
+ */
+function flashButton(selector) {
+  if (typeof document === 'undefined') return;
+  const btn = document.querySelector(`#buttons ${selector}`);
+  if (!btn) return;
+  btn.classList.add('key-active');
+  // Remove the class once the press animation completes.
+  setTimeout(() => btn.classList.remove('key-active'), 100);
+}
+
+/**
  * Routes a keyboard event (or a plain `{ key }` object for testing) to the
- * appropriate calculator function.
+ * appropriate calculator function and visually flashes the corresponding button.
  *
  * Supported keys:
- *   0–9          → appendNumber
- *   .            → appendNumber('.')
- *   +  -         → chooseOperator
- *   *            → chooseOperator('×')
- *   /            → chooseOperator('÷')
- *   Enter  =     → pressEquals
- *   Backspace    → deleteNumber
- *   Escape       → clear
+ *   0–9          → appendNumber          (flashes the digit button)
+ *   .            → appendNumber('.')     (flashes the decimal button)
+ *   +  -         → chooseOperator        (flashes the operator button)
+ *   *            → chooseOperator('×')   (flashes the × button)
+ *   /            → chooseOperator('÷')   (flashes the ÷ button)
+ *   Enter  =     → pressEquals           (flashes the = button)
+ *   Backspace    → deleteNumber          (flashes the DEL button)
+ *   Escape       → clear                 (flashes the C button)
+ *
+ * For all matched keys, `event.preventDefault()` is called (when available)
+ * to suppress browser defaults such as:
+ *   - `/`         → Quick Find bar in Firefox
+ *   - `Backspace` → Navigate to the previous page
+ *   - `Enter`     → Submit forms / activate focused elements
+ *
+ * `event.preventDefault` is checked before invocation because tests pass plain
+ * `{ key }` objects (no DOM methods) rather than real `KeyboardEvent` instances.
  *
  * All other keys are silently ignored (no throw, no side-effects).
  *
- * @param {{ key: string }} event - A KeyboardEvent or a plain object with `key`.
+ * @param {{ key: string, preventDefault?: () => void }} event
+ *   A KeyboardEvent or a plain object with at least a `key` property.
  */
 export function handleKeyboardInput(event) {
   const { key } = event;
+  let matched = true;
 
   if (key >= '0' && key <= '9') {
     appendNumber(key);
+    flashButton(`[data-number="${key}"]`);
   } else if (key === '.') {
     appendNumber('.');
+    flashButton('[data-number="."]');
   } else if (key === '+') {
     chooseOperator('+');
+    flashButton('[data-operator="+"]');
   } else if (key === '-') {
     chooseOperator('-');
+    flashButton('[data-operator="-"]');
   } else if (key === '*') {
     chooseOperator('×');
+    flashButton('[data-operator="×"]');
   } else if (key === '/') {
     chooseOperator('÷');
+    flashButton('[data-operator="÷"]');
   } else if (key === 'Enter' || key === '=') {
     pressEquals();
+    flashButton('[data-equals]');
   } else if (key === 'Backspace') {
     deleteNumber();
+    flashButton('[data-delete]');
   } else if (key === 'Escape') {
     clear();
+    flashButton('[data-clear]');
+  } else {
+    matched = false;
   }
-  // All other keys are silently ignored.
+
+  // Prevent browser default actions for all keys the calculator handles
+  // (e.g. '/' opens Quick Find in Firefox; Backspace navigates back;
+  // Enter activates focused form elements).  Guard with a typeof check
+  // because test stubs pass plain { key } objects without DOM methods.
+  if (matched && typeof event.preventDefault === 'function') {
+    event.preventDefault();
+  }
 }
 
 // ─── DOM Event Wiring ─────────────────────────────────────────────────────────

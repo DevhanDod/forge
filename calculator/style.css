@@ -236,6 +236,46 @@ main {
   transform: scale(0.96);
 }
 
+/* ── Keyboard-press visual flash ────────────────────────────────────────── */
+/*
+ * `.key-active` is added/removed programmatically by flashButton() inside
+ * handleKeyboardInput() so that keyboard users see the same press animation
+ * that mouse/touch users receive via the native `:active` pseudo-class.
+ *
+ * Each variant inherits the same pressed colour as its `:active` rule so the
+ * two input modalities feel identical.
+ */
+
+/* Default (digit) buttons */
+#buttons button.key-active {
+  background-color: #e5e7eb;
+  transform: scale(0.92);
+}
+
+/* Digit/decimal variant */
+#buttons button[data-number].key-active {
+  background-color: #f3f4f6;
+}
+
+/* Operator buttons */
+#buttons button[data-operator].key-active {
+  background-color: #fde68a;
+  transform: scale(0.92);
+}
+
+/* Equals button */
+#buttons button[data-equals].key-active {
+  background-color: #3730a3;
+  transform: scale(0.92);
+}
+
+/* Clear and Delete buttons */
+#buttons button[data-clear].key-active,
+#buttons button[data-delete].key-active {
+  background-color: #fecaca;
+  transform: scale(0.96);
+}
+
 /* ── Responsive Adjustments ─────────────────────────────────────────────── */
 @media (max-width: 360px) {
   #display {
