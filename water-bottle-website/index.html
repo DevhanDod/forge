@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =====================================================================
+       META & SEO
+       ===================================================================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Primary SEO -->
+  <title>AquaPure — Premium Reusable Water Bottle | Stay Hydrated Anywhere</title>
+  <meta name="description" content="AquaPure is the premium reusable stainless-steel water bottle that keeps drinks cold for 24 hours and hot for 12 hours. BPA-free, leak-proof, and eco-friendly. Free shipping on orders over $50." />
+  <meta name="keywords" content="reusable water bottle, stainless steel bottle, insulated bottle, BPA-free, eco-friendly, hydration" />
+  <meta name="author" content="AquaPure" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aquapure.example.com/" />
+  <meta property="og:title" content="AquaPure — Premium Reusable Water Bottle" />
+  <meta property="og:description" content="Stay hydrated anywhere. AquaPure keeps drinks cold for 24 hours and hot for 12 hours. BPA-free, leak-proof, and built for every adventure." />
+  <meta property="og:image" content="assets/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="AquaPure" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://aquapure.example.com/" />
+  <meta name="twitter:title" content="AquaPure — Premium Reusable Water Bottle" />
+  <meta name="twitter:description" content="Stay hydrated anywhere. Keeps drinks cold 24 h, hot 12 h. BPA-free &amp; leak-proof." />
+  <meta name="twitter:image" content="assets/images/og-image.png" />
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- =======================================================================
+       BACK-TO-TOP BUTTON
+       Rendered before main content so it stacks above everything via z-index.
+       ======================================================================= -->
+  <button
+    class="back-to-top"
+    id="back-to-top"
+    aria-label="Scroll back to top"
+    title="Back to top"
+  >
+    <!-- Up-arrow SVG icon (inline-SVG avoids an extra HTTP request) -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+      <path d="M12 4l-8 8h5v8h6v-8h5z"/>
+    </svg>
+  </button>
+
+  <!-- =======================================================================
+       HEADER / NAVIGATION BAR
+       Sticky, transitions background on scroll via JS (.scrolled class).
+       ======================================================================= -->
+  <header class="navbar" id="navbar" role="banner">
+    <nav class="nav-container" aria-label="Primary navigation">
+
+      <!-- Brand logo -->
+      <a class="nav-logo" href="#home" aria-label="AquaPure — go to homepage">
+        <img
+          src="assets/logo/aquapure-logo.svg"
+          alt="AquaPure logo"
+          width="140"
+          height="40"
+        />
+        <span class="nav-logo-text">AquaPure</span>
+      </a>
+
+      <!-- Desktop navigation links -->
+      <ul class="nav-menu" id="nav-menu" role="list">
+        <li class="nav-item">
+          <a class="nav-link" href="#home" aria-current="page">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#features">Features</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#gallery">Gallery</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#reviews">Reviews</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#pricing">Pricing</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#contact">Contact</a>
+        </li>
+      </ul>
+
+      <!-- CTA button (desktop) -->
+      <a class="btn btn-primary nav-cta" href="#pricing" aria-label="Buy AquaPure now">
+        Buy Now
+      </a>
+
+      <!-- Hamburger toggle (mobile) -->
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+      </button>
+
+    </nav>
+  </header>
+
+  <!-- =======================================================================
+       MAIN CONTENT
+       ======================================================================= -->
+  <main id="main-content">
+
+    <!-- =====================================================================
+         SECTION 1: HERO
+         id="home" — matches nav link href="#home"
+         Contains the single H1 for the page.
+         ===================================================================== -->
+    <section class="section hero" id="home" aria-label="Hero">
+
+      <div class="hero-content reveal">
+        <span class="hero-badge">Premium Reusable Bottle</span>
+
+        <h1 class="hero-title">
+          Stay Hydrated Anywhere.<br />
+          <span class="text-accent">Designed for Every Adventure.</span>
+        </h1>
+
+        <p class="hero-description">
+          AquaPure keeps your drinks cold for <strong>24 hours</strong> and hot for
+          <strong>12 hours</strong>. Built from premium 18/8 stainless steel —
+          BPA-free, leak-proof, and ready for whatever the day brings.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#pricing" aria-label="Buy AquaPure now">
+            Buy Now
+          </a>
+          <a class="btn btn-secondary btn-lg" href="#features" aria-label="Learn more about AquaPure features">
+            Learn More
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-value">24h</span>
+            <span class="stat-label">Cold</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">12h</span>
+            <span class="stat-label">Hot</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">750ml</span>
+            <span class="stat-label">Capacity</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image-wrapper reveal">
+        <img
+          class="hero-image"
+          src="assets/images/hero-bottle.png"
+          alt="AquaPure stainless-steel water bottle in ocean blue, showcasing its sleek design and leak-proof lid"
+          width="500"
+          height="600"
+        />
+      </div>
+
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: FEATURES
+         id="features" — matches nav link href="#features"
+         Six feature cards in a CSS Grid.
+         ===================================================================== -->
+    <section class="section section-alt features" id="features" aria-labelledby="features-title">
+
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-badge">Why AquaPure</span>
+          <h2 class="section-title" id="features-title">Built Different. Priced Right.</h2>
+          <p class="section-subtitle">
+            Every detail of AquaPure is engineered to make your hydration experience
+            effortless, safe, and sustainable.
+          </p>
+        </header>
+
+        <ul class="features-grid" role="list">
+
+          <!-- Feature 1: Cold -->
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <img
+                src="assets/icons/icon-cold.svg"
+                alt=""
+                width="40"
+                height="40"
+              />
+            </div>
+            <h3 class="feature-title">Cold for 24 Hours</h3>
+            <p class="feature-description">
+              Double-wall vacuum insulation locks the chill in — no condensation,
+              no compromise.
+            </p>
+          </li>
+
+          <!-- Feature 2: Hot -->
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <img
+                src="assets/icons/icon-hot.svg"
+                alt=""
+                width="40"
+                height="40"
+              />
+            </div>
+            <h3 class="feature-title">Hot for 12 Hours</h3>
+            <p class="feature-description">
+              Your morning coffee or afternoon tea stays perfectly warm all day,
+              every day.
+            </p>
+          </li>
+
+          <!-- Feature 3: BPA-Free -->
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <img
+                src="assets/icons/icon-bpa-free.svg"
+                alt=""
+                width="40"
+                height="40"
+              />
+            </div>
+            <h3 class="feature-title">BPA-Free Materials</h3>
+            <p class="feature-description">
+              Food-grade 18/8 stainless steel means zero plastic taste and zero
+              harmful chemicals.
+            </p>
+          </li>
+
+          <!-- Feature 4: Leak-Proof -->
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <img
+                src="assets/icons/icon-leak-proof.svg"
+                alt=""
+                width="40"
+                height="40"
+              />
+            </div>
+            <h3 class="feature-title">Leak-Proof Lid</h3>
+            <p class="feature-description">
+              Toss it in your bag without a second thought. The triple-seal lid
+              never drips, never leaks.
+            </p>
+          </li>
+
+          <!-- Feature 5: Lightweight -->
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <img
+                src="assets/icons/icon-lightweight.svg"
+                alt=""
+                width="40"
+                height="40"
+              />
+            </div>
+            <h3 class="feature-title">Lightweight Design</h3>
+            <p class="feature-description">
+              At just 320 g, AquaPure is light enough to carry on a trail and
+              tough enough to keep up.
+            </p>
+          </li>
+
+          <!-- Feature 6: Eco-Friendly -->
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <img
+                src="assets/icons/icon-eco.svg"
+                alt=""
+                width="40"
+                height="40"
+              />
+            </div>
+            <h3 class="feature-title">Eco-Friendly</h3>
+            <p class="feature-description">
+              Replace hundreds of single-use plastic bottles per year. One AquaPure
+              lasts a lifetime.
+            </p>
+          </li>
+
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: PRODUCT GALLERY
+         id="gallery" — matches nav link href="#gallery"
+         Responsive grid with lazy-loaded images.
+         ===================================================================== -->
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-badge">Gallery</span>
+          <h2 class="section-title" id="gallery-title">Every Angle. Every Color.</h2>
+          <p class="section-subtitle">
+            Five stunning colorways to match your style and every adventure you
+            embark on.
+          </p>
+        </header>
+
+        <div class="gallery-layout">
+
+          <!-- Featured / hero gallery image -->
+          <figure class="gallery-featured reveal">
+            <img
+              class="gallery-img"
+              src="assets/images/gallery-featured.png"
+              alt="AquaPure bottle in Ocean Blue standing on a rocky mountain summit at sunrise"
+              width="600"
+              height="700"
+              loading="lazy"
+            />
+          </figure>
+
+          <!-- Grid of smaller gallery images -->
+          <div class="gallery-grid">
+
+            <figure class="gallery-item reveal">
+              <img
+                class="gallery-img"
+                src="assets/images/gallery-black.png"
+                alt="AquaPure bottle in Midnight Black on a gym bench next to training equipment"
+                width="280"
+                height="320"
+                loading="lazy"
+              />
+              <figcaption class="gallery-caption">Midnight Black</figcaption>
+            </figure>
+
+            <figure class="gallery-item reveal">
+              <img
+                class="gallery-img"
+                src="assets/images/gallery-white.png"
+                alt="AquaPure bottle in Arctic White on a clean marble countertop"
+                width="280"
+                height="320"
+                loading="lazy"
+              />
+              <figcaption class="gallery-caption">Arctic White</figcaption>
+            </figure>
+
+            <figure class="gallery-item reveal">
+              <img
+                class="gallery-img"
+                src="assets/images/gallery-green.png"
+                alt="AquaPure bottle in Forest Green on a hiking trail surrounded by pine trees"
+                width="280"
+                height="320"
+                loading="lazy"
+              />
+              <figcaption class="gallery-caption">Forest Green</figcaption>
+            </figure>
+
+            <figure class="gallery-item reveal">
+              <img
+                class="gallery-img"
+                src="assets/images/gallery-pink.png"
+                alt="AquaPure bottle in Rose Pink next to a yoga mat in a bright studio"
+                width="280"
+                height="320"
+                loading="lazy"
+              />
+              <figcaption class="gallery-caption">Rose Pink</figcaption>
+            </figure>
+
+            <figure class="gallery-item reveal">
+              <img
+                class="gallery-img"
+                src="assets/images/gallery-closeup-lid.png"
+                alt="Close-up detail of the AquaPure triple-seal leak-proof lid showing precision engineering"
+                width="280"
+                height="320"
+                loading="lazy"
+              />
+              <figcaption class="gallery-caption">Leak-Proof Lid</figcaption>
+            </figure>
+
+            <figure class="gallery-item reveal">
+              <img
+                class="gallery-img"
+                src="assets/images/gallery-lifestyle.png"
+                alt="Person holding an AquaPure bottle while cycling on a coastal road at sunset"
+                width="280"
+                height="320"
+                loading="lazy"
+              />
+              <figcaption class="gallery-caption">Your Adventure</figcaption>
+            </figure>
+
+          </div><!-- /.gallery-grid -->
+
+        </div><!-- /.gallery-layout -->
+      </div><!-- /.container -->
+
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: PRODUCT SPECIFICATIONS
+         id="specifications" — extended id for smooth-scroll and active-nav
+         Two-column table layout.
+         ===================================================================== -->
+    <section class="section section-alt specifications" id="specifications" aria-labelledby="specs-title">
+
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-badge">Specifications</span>
+          <h2 class="section-title" id="specs-title">Precision Engineering.</h2>
+          <p class="section-subtitle">
+            Every measurement matters. AquaPure is crafted to the finest tolerances
+            so it performs perfectly every time.
+          </p>
+        </header>
+
+        <div class="specs-layout">
+
+          <div class="specs-table-wrapper reveal">
+            <table class="specs-table" aria-label="Product specifications">
+              <caption class="visually-hidden">AquaPure product technical specifications</caption>
+              <tbody>
+                <tr class="spec-row">
+                  <th scope="row" class="spec-label">Capacity</th>
+                  <td class="spec-value">750 ml</td>
+                </tr>
+                <tr class="spec-row">
+                  <th scope="row" class="spec-label">Material</th>
+                  <td class="spec-value">18/8 Stainless Steel</td>
+                </tr>
+                <tr class="spec-row">
+                  <th scope="row" class="spec-label">Weight</th>
+                  <td class="spec-value">320 g</td>
+                </tr>
+                <tr class="spec-row">
+                  <th scope="row" class="spec-label">Dimensions</th>
+                  <td class="spec-value">27 cm × 7 cm</td>
+                </tr>
+                <tr class="spec-row">
+                  <th scope="row" class="spec-label">Insulation</th>
+                  <td class="spec-value">Double-Wall Vacuum</td>
+                </tr>
+                <tr class="spec-row">
+                  <th scope="row" class="spec-label">Lid</th>
+                  <td class="spec-value">Leak-Proof Triple Seal</td>
+                </tr>
+                <tr class="spec-row">
+                  <th scope="row" class="spec-label">Cold Hold</th>
+                  <td class="spec-value">Up to 24 hours</td>
+                </tr>
+                <tr class="spec-row">
+                  <th scope="row" class="spec-label">Hot Hold</th>
+                  <td class="spec-value">Up to 12 hours</td>
+                </tr>
+                <tr class="spec-row">
+                  <th scope="row" class="spec-label">BPA-Free</th>
+                  <td class="spec-value">Yes</td>
+                </tr>
+                <tr class="spec-row">
+                  <th scope="row" class="spec-label">Dishwasher Safe</th>
+                  <td class="spec-value">Hand wash recommended</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="specs-colors reveal">
+            <h3 class="specs-colors-title">Available Colors</h3>
+            <ul class="color-swatches" role="list" aria-label="Available bottle colors">
+              <li class="swatch-item">
+                <span class="swatch swatch-blue" aria-label="Ocean Blue color swatch"></span>
+                <span class="swatch-label">Ocean Blue</span>
+              </li>
+              <li class="swatch-item">
+                <span class="swatch swatch-black" aria-label="Midnight Black color swatch"></span>
+                <span class="swatch-label">Midnight Black</span>
+              </li>
+              <li class="swatch-item">
+                <span class="swatch swatch-white" aria-label="Arctic White color swatch"></span>
+                <span class="swatch-label">Arctic White</span>
+              </li>
+              <li class="swatch-item">
+                <span class="swatch swatch-green" aria-label="Forest Green color swatch"></span>
+                <span class="swatch-label">Forest Green</span>
+              </li>
+              <li class="swatch-item">
+                <span class="swatch swatch-pink" aria-label="Rose Pink color swatch"></span>
+                <span class="swatch-label">Rose Pink</span>
+              </li>
+            </ul>
+
+            <img
+              class="specs-bottle-image"
+              src="assets/images/specs-bottle.png"
+              alt="AquaPure bottle with annotated dimensions showing 27 cm height and 7 cm diameter"
+              width="300"
+              height="400"
+              loading="lazy"
+            />
+          </div>
+
+        </div><!-- /.specs-layout -->
+      </div><!-- /.container -->
+
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: WHY CHOOSE OUR BOTTLE
+         id="why-choose" — extended id for smooth-scroll and active-nav
+         Four highlight cards.
+         ===================================================================== -->
+    <section class="section why-choose" id="why-choose" aria-labelledby="why-title">
+
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-badge">Our Promise</span>
+          <h2 class="section-title" id="why-title">Why Choose AquaPure?</h2>
+          <p class="section-subtitle">
+            More than a water bottle — it's a commitment to quality, sustainability,
+            and your wellbeing.
+          </p>
+        </header>
+
+        <ul class="why-grid" role="list">
+
+          <li class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <img
+                src="assets/icons/icon-sustainable.svg"
+                alt=""
+                width="48"
+                height="48"
+              />
+            </div>
+            <h3 class="why-title">Sustainable Materials</h3>
+            <p class="why-description">
+              Made from recycled and recyclable stainless steel. Every AquaPure
+              replaces over 500 plastic bottles per year.
+            </p>
+          </li>
+
+          <li class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <img
+                src="assets/icons/icon-premium.svg"
+                alt=""
+                width="48"
+                height="48"
+              />
+            </div>
+            <h3 class="why-title">Premium Quality</h3>
+            <p class="why-description">
+              Aircraft-grade stainless steel, precision-machined threads, and a
+              powder-coat finish that resists chips and scratches.
+            </p>
+          </li>
+
+          <li class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <img
+                src="assets/icons/icon-durability.svg"
+                alt=""
+                width="48"
+                height="48"
+              />
+            </div>
+            <h3 class="why-title">Lifetime Durability</h3>
+            <p class="why-description">
+              Built to outlast you. AquaPure is backed by a lifetime warranty
+              against manufacturing defects — no questions asked.
+            </p>
+          </li>
+
+          <li class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <img
+                src="assets/icons/icon-style.svg"
+                alt=""
+                width="48"
+                height="48"
+              />
+            </div>
+            <h3 class="why-title">Stylish Design</h3>
+            <p class="why-description">
+              Five curated colorways, a slim silhouette, and a minimalist aesthetic
+              that looks as good as it performs.
+            </p>
+          </li>
+
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6: CUSTOMER REVIEWS
+         id="reviews" — matches nav link href="#reviews"
+         At least three testimonial cards.
+         ===================================================================== -->
+    <section class="section section-alt reviews" id="reviews" aria-labelledby="reviews-title">
+
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-badge">Testimonials</span>
+          <h2 class="section-title" id="reviews-title">Loved by Thousands.</h2>
+          <p class="section-subtitle">
+            Don't just take our word for it — hear from adventurers, athletes, and
+            everyday hydration heroes.
+          </p>
+        </header>
+
+        <ul class="reviews-grid" role="list">
+
+          <!-- Review 1 -->
+          <li class="review-card reveal">
+            <div class="review-header">
+              <img
+                class="review-avatar"
+                src="assets/images/avatar-sarah.png"
+                alt="Portrait of Sarah M., verified AquaPure customer"
+                width="56"
+                height="56"
+                loading="lazy"
+              />
+              <div class="review-meta">
+                <h3 class="review-author">Sarah M.</h3>
+                <p class="review-location">Trail Runner, Colorado</p>
+              </div>
+            </div>
+            <div class="review-rating" aria-label="5 out of 5 stars">
+              <span aria-hidden="true">★★★★★</span>
+            </div>
+            <blockquote class="review-text">
+              <p>
+                "I've tried every water bottle on the market and AquaPure is on a
+                completely different level. My ice water was still ice cold after a
+                6-hour summit hike in 90°F heat. I'm obsessed."
+              </p>
+            </blockquote>
+          </li>
+
+          <!-- Review 2 -->
+          <li class="review-card reveal">
+            <div class="review-header">
+              <img
+                class="review-avatar"
+                src="assets/images/avatar-james.png"
+                alt="Portrait of James K., verified AquaPure customer"
+                width="56"
+                height="56"
+                loading="lazy"
+              />
+              <div class="review-meta">
+                <h3 class="review-author">James K.</h3>
+                <p class="review-location">Gym Owner, Austin TX</p>
+              </div>
+            </div>
+            <div class="review-rating" aria-label="5 out of 5 stars">
+              <span aria-hidden="true">★★★★★</span>
+            </div>
+            <blockquote class="review-text">
+              <p>
+                "I recommended AquaPure to my entire gym community. The build quality
+                is incredible — no dents after dropping it repeatedly on concrete
+                floors, and the lid has never once leaked. Worth every penny."
+              </p>
+            </blockquote>
+          </li>
+
+          <!-- Review 3 -->
+          <li class="review-card reveal">
+            <div class="review-header">
+              <img
+                class="review-avatar"
+                src="assets/images/avatar-priya.png"
+                alt="Portrait of Priya L., verified AquaPure customer"
+                width="56"
+                height="56"
+                loading="lazy"
+              />
+              <div class="review-meta">
+                <h3 class="review-author">Priya L.</h3>
+                <p class="review-location">Product Designer, New York</p>
+              </div>
+            </div>
+            <div class="review-rating" aria-label="5 out of 5 stars">
+              <span aria-hidden="true">★★★★★</span>
+            </div>
+            <blockquote class="review-text">
+              <p>
+                "The Rose Pink colorway is absolutely stunning and the minimalist
+                design fits seamlessly into any aesthetic. My morning coffee stays
+                piping hot through back-to-back client calls. 10/10."
+              </p>
+            </blockquote>
+          </li>
+
+          <!-- Review 4 -->
+          <li class="review-card reveal">
+            <div class="review-header">
+              <img
+                class="review-avatar"
+                src="assets/images/avatar-tom.png"
+                alt="Portrait of Tom R., verified AquaPure customer"
+                width="56"
+                height="56"
+                loading="lazy"
+              />
+              <div class="review-meta">
+                <h3 class="review-author">Tom R.</h3>
+                <p class="review-location">Software Engineer, Seattle</p>
+              </div>
+            </div>
+            <div class="review-rating" aria-label="4 out of 5 stars">
+              <span aria-hidden="true">★★★★☆</span>
+            </div>
+            <blockquote class="review-text">
+              <p>
+                "Switched from a big-name competitor and couldn't be happier. Lighter,
+                sleeker, and the insulation is actually better. Would love a larger
+                32 oz size — hint hint AquaPure team!"
+              </p>
+            </blockquote>
+          </li>
+
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- =====================================================================
+         SECTION 7: PRICING
+         id="pricing" — matches nav link href="#pricing"
+         Single pricing card with feature list.
+         ===================================================================== -->
+    <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-badge">Pricing</span>
+          <h2 class="section-title" id="pricing-title">Simple. Transparent. Worth It.</h2>
+          <p class="section-subtitle">
+            One bottle, one price, a lifetime of hydration. No subscription required.
+          </p>
+        </header>
+
+        <div class="pricing-card reveal" role="region" aria-label="AquaPure pricing">
+
+          <div class="pricing-badge">Most Popular</div>
+
+          <h3 class="pricing-product">Premium Water Bottle</h3>
+
+          <div class="pricing-amount">
+            <span class="pricing-currency" aria-hidden="true">$</span>
+            <span class="pricing-price">39</span>
+            <span class="pricing-cents" aria-hidden="true">.99</span>
+          </div>
+          <p class="pricing-original">
+            <del aria-label="Original price $59.99">$59.99</del>
+            <span class="pricing-discount">Save 33%</span>
+          </p>
+
+          <ul class="pricing-features" role="list" aria-label="Included features">
+            <li class="pricing-feature">
+              <span class="pricing-check" aria-hidden="true">✓</span>
+              750 ml capacity — perfect all-day size
+            </li>
+            <li class="pricing-feature">
+              <span class="pricing-check" aria-hidden="true">✓</span>
+              18/8 stainless steel construction
+            </li>
+            <li class="pricing-feature">
+              <span class="pricing-check" aria-hidden="true">✓</span>
+              Double-wall vacuum insulation
+            </li>
+            <li class="pricing-feature">
+              <span class="pricing-check" aria-hidden="true">✓</span>
+              Leak-proof triple-seal lid
+            </li>
+            <li class="pricing-feature">
+              <span class="pricing-check" aria-hidden="true">✓</span>
+              BPA-free, food-safe materials
+            </li>
+            <li class="pricing-feature">
+              <span class="pricing-check" aria-hidden="true">✓</span>
+              Choice of 5 premium colors
+            </li>
+            <li class="pricing-feature">
+              <span class="pricing-check" aria-hidden="true">✓</span>
+              Lifetime manufacturer's warranty
+            </li>
+          </ul>
+
+          <a class="btn btn-primary btn-lg btn-full" href="#contact" aria-label="Buy AquaPure water bottle for $39.99">
+            Buy Now — $39.99
+          </a>
+
+          <div class="pricing-guarantees">
+            <div class="guarantee-item">
+              <img
+                src="assets/icons/icon-shipping.svg"
+                alt=""
+                width="24"
+                height="24"
+                aria-hidden="true"
+              />
+              <span>Free Shipping</span>
+            </div>
+            <div class="guarantee-item">
+              <img
+                src="assets/icons/icon-returns.svg"
+                alt=""
+                width="24"
+                height="24"
+                aria-hidden="true"
+              />
+              <span>30-Day Returns</span>
+            </div>
+            <div class="guarantee-item">
+              <img
+                src="assets/icons/icon-secure.svg"
+                alt=""
+                width="24"
+                height="24"
+                aria-hidden="true"
+              />
+              <span>Secure Checkout</span>
+            </div>
+          </div>
+
+        </div><!-- /.pricing-card -->
+      </div><!-- /.container -->
+
+    </section>
+
+    <!-- =====================================================================
+         SECTION 8: FAQ ACCORDION
+         id="faq" — extended id for smooth-scroll and active-nav
+         JS toggles .open class on each .faq-item via toggleFAQ().
+         ===================================================================== -->
+    <section class="section section-alt faq" id="faq" aria-labelledby="faq-title">
+
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-badge">FAQ</span>
+          <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">
+            Everything you want to know about AquaPure before you buy.
+          </p>
+        </header>
+
+        <div class="faq-list reveal" role="list">
+
+          <!-- FAQ Item 1 -->
+          <div class="faq-item" role="listitem">
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="faq-answer-1"
+              id="faq-question-1"
+            >
+              Is the bottle dishwasher safe?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div
+              class="faq-answer"
+              id="faq-answer-1"
+              role="region"
+              aria-labelledby="faq-question-1"
+              hidden
+            >
+              <p>
+                We recommend hand washing AquaPure to preserve the vacuum seal and
+                the powder-coat finish. Use warm soapy water and the included
+                cleaning brush. The lid and silicone seal are top-rack dishwasher
+                safe.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 2 -->
+          <div class="faq-item" role="listitem">
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="faq-answer-2"
+              id="faq-question-2"
+            >
+              How long does it keep drinks cold?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div
+              class="faq-answer"
+              id="faq-answer-2"
+              role="region"
+              aria-labelledby="faq-question-2"
+              hidden
+            >
+              <p>
+                AquaPure keeps drinks cold for up to <strong>24 hours</strong> and
+                hot for up to <strong>12 hours</strong> thanks to its double-wall
+                vacuum insulation technology. Actual performance may vary slightly
+                based on ambient temperature and how often the bottle is opened.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 3 -->
+          <div class="faq-item" role="listitem">
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="faq-answer-3"
+              id="faq-question-3"
+            >
+              Is it BPA-free?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div
+              class="faq-answer"
+              id="faq-answer-3"
+              role="region"
+              aria-labelledby="faq-question-3"
+              hidden
+            >
+              <p>
+                Absolutely. AquaPure is made from food-grade 18/8 stainless steel
+                and contains <strong>zero BPA, BPS, or phthalates</strong>. The lid
+                is made from BPA-free polypropylene with a food-safe silicone seal.
+                Your health is our top priority.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 4 -->
+          <div class="faq-item" role="listitem">
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="faq-answer-4"
+              id="faq-question-4"
+            >
+              Does it fit in car cup holders?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div
+              class="faq-answer"
+              id="faq-answer-4"
+              role="region"
+              aria-labelledby="faq-question-4"
+              hidden
+            >
+              <p>
+                Yes! AquaPure's 7 cm base diameter is engineered to fit snugly in
+                the vast majority of standard car cup holders. It also fits in most
+                bike cage holders and backpack side pockets.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 5 -->
+          <div class="faq-item" role="listitem">
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="faq-answer-5"
+              id="faq-question-5"
+            >
+              What sizes are available?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div
+              class="faq-answer"
+              id="faq-answer-5"
+              role="region"
+              aria-labelledby="faq-question-5"
+              hidden
+            >
+              <p>
+                AquaPure currently comes in a <strong>750 ml</strong> size — the
+                ideal all-day capacity. We're actively developing a <strong>500 ml</strong>
+                travel edition and a <strong>1 L</strong> adventure edition, with
+                both expected to launch later this year. Sign up for our newsletter
+                to be the first to know.
+              </p>
+            </div>
+          </div>
+
+        </div><!-- /.faq-list -->
+      </div><!-- /.container -->
+
+    </section>
+
+    <!-- =====================================================================
+         SECTION 9: CONTACT
+         id="contact" — matches nav link href="#contact"
+         Non-functional contact form + business contact info.
+         ===================================================================== -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-badge">Get in Touch</span>
+          <h2 class="section-title" id="contact-title">We'd Love to Hear from You.</h2>
+          <p class="section-subtitle">
+            Questions, wholesale inquiries, or just want to say hi — our team
+            usually replies within one business day.
+          </p>
+        </header>
+
+        <div class="contact-layout">
+
+          <!-- Contact Form (non-functional, no backend) -->
+          <div class="contact-form-wrapper reveal">
+            <form
+              class="contact-form"
+              action="#"
+              method="post"
+              novalidate
+              aria-label="Contact form"
+            >
+              <div class="form-group">
+                <label class="form-label" for="contact-name">Full Name</label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  placeholder="Jane Smith"
+                  autocomplete="name"
+                  aria-required="true"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-email">Email Address</label>
+                <input
+                  class="form-input"
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  placeholder="jane@example.com"
+                  autocomplete="email"
+                  aria-required="true"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-subject">Subject</label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="contact-subject"
+                  name="subject"
+                  placeholder="How can we help?"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-message">Message</label>
+                <textarea
+                  class="form-textarea"
+                  id="contact-message"
+                  name="message"
+                  rows="5"
+                  placeholder="Tell us what's on your mind..."
+                  aria-required="true"
+                ></textarea>
+              </div>
+
+              <button class="btn btn-primary btn-lg btn-full" type="submit">
+                Send Message
+              </button>
+
+              <p class="form-disclaimer">
+                We respect your privacy. Your information will never be shared.
+              </p>
+            </form>
+          </div><!-- /.contact-form-wrapper -->
+
+          <!-- Business contact info -->
+          <div class="contact-info reveal">
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">
+                <img
+                  src="assets/icons/icon-email.svg"
+                  alt=""
+                  width="24"
+                  height="24"
+                />
+              </div>
+              <div class="contact-info-text">
+                <h3 class="contact-info-label">Email</h3>
+                <a
+                  class="contact-info-value"
+                  href="mailto:hello@aquapure.example.com"
+                  aria-label="Send us an email at hello@aquapure.example.com"
+                >
+                  hello@aquapure.example.com
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">
+                <img
+                  src="assets/icons/icon-phone.svg"
+                  alt=""
+                  width="24"
+                  height="24"
+                />
+              </div>
+              <div class="contact-info-text">
+                <h3 class="contact-info-label">Phone</h3>
+                <a
+                  class="contact-info-value"
+                  href="tel:+18005550199"
+                  aria-label="Call us at 1-800-555-0199"
+                >
+                  +1 (800) 555-0199
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">
+                <img
+                  src="assets/icons/icon-location.svg"
+                  alt=""
+                  width="24"
+                  height="24"
+                />
+              </div>
+              <div class="contact-info-text">
+                <h3 class="contact-info-label">Address</h3>
+                <address class="contact-info-value">
+                  123 Hydration Lane<br />
+                  Boulder, CO 80301<br />
+                  United States
+                </address>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">
+                <img
+                  src="assets/icons/icon-hours.svg"
+                  alt=""
+                  width="24"
+                  height="24"
+                />
+              </div>
+              <div class="contact-info-text">
+                <h3 class="contact-info-label">Business Hours</h3>
+                <p class="contact-info-value">
+                  Monday – Friday: 9 AM – 6 PM MT<br />
+                  Saturday – Sunday: Closed
+                </p>
+              </div>
+            </div>
+
+          </div><!-- /.contact-info -->
+
+        </div><!-- /.contact-layout -->
+      </div><!-- /.container -->
+
+    </section>
+
+  </main>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="footer" role="contentinfo">
+
+    <div class="footer-container">
+
+      <!-- Brand column -->
+      <div class="footer-brand">
+        <a class="footer-logo" href="#home" aria-label="AquaPure — scroll to top">
+          <img
+            src="assets/logo/aquapure-logo.svg"
+            alt="AquaPure logo"
+            width="120"
+            height="36"
+          />
+          <span class="footer-logo-text">AquaPure</span>
+        </a>
+        <p class="footer-tagline">
+          Stay hydrated. Stay sustainable. Stay adventurous.
+        </p>
+        <!-- Social Media Links -->
+        <nav class="footer-social" aria-label="Social media links">
+          <a
+            class="social-link"
+            href="https://instagram.com/aquapure"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow AquaPure on Instagram (opens in new tab)"
+          >
+            <img
+              src="assets/icons/icon-instagram.svg"
+              alt="Instagram"
+              width="20"
+              height="20"
+            />
+          </a>
+          <a
+            class="social-link"
+            href="https://twitter.com/aquapure"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow AquaPure on X (Twitter) (opens in new tab)"
+          >
+            <img
+              src="assets/icons/icon-twitter.svg"
+              alt="X (Twitter)"
+              width="20"
+              height="20"
+            />
+          </a>
+          <a
+            class="social-link"
+            href="https://facebook.com/aquapure"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow AquaPure on Facebook (opens in new tab)"
+          >
+            <img
+              src="assets/icons/icon-facebook.svg"
+              alt="Facebook"
+              width="20"
+              height="20"
+            />
+          </a>
+          <a
+            class="social-link"
+            href="https://tiktok.com/@aquapure"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow AquaPure on TikTok (opens in new tab)"
+          >
+            <img
+              src="assets/icons/icon-tiktok.svg"
+              alt="TikTok"
+              width="20"
+              height="20"
+            />
+          </a>
+          <a
+            class="social-link"
+            href="https://youtube.com/@aquapure"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Watch AquaPure on YouTube (opens in new tab)"
+          >
+            <img
+              src="assets/icons/icon-youtube.svg"
+              alt="YouTube"
+              width="20"
+              height="20"
+            />
+          </a>
+        </nav>
+      </div>
+
+      <!-- Quick Links -->
+      <nav class="footer-nav" aria-label="Quick links">
+        <h3 class="footer-nav-title">Quick Links</h3>
+        <ul class="footer-links" role="list">
+          <li><a class="footer-link" href="#home">Home</a></li>
+          <li><a class="footer-link" href="#features">Features</a></li>
+          <li><a class="footer-link" href="#gallery">Gallery</a></li>
+          <li><a class="footer-link" href="#specifications">Specifications</a></li>
+          <li><a class="footer-link" href="#why-choose">Why Choose Us</a></li>
+          <li><a class="footer-link" href="#reviews">Reviews</a></li>
+          <li><a class="footer-link" href="#pricing">Pricing</a></li>
+          <li><a class="footer-link" href="#faq">FAQ</a></li>
+          <li><a class="footer-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Support Links -->
+      <nav class="footer-nav" aria-label="Support links">
+        <h3 class="footer-nav-title">Support</h3>
+        <ul class="footer-links" role="list">
+          <li><a class="footer-link" href="#faq">FAQ</a></li>
+          <li><a class="footer-link" href="#contact">Contact Us</a></li>
+          <li><a class="footer-link" href="#">Warranty</a></li>
+          <li><a class="footer-link" href="#">Shipping Info</a></li>
+          <li><a class="footer-link" href="#">Return Policy</a></li>
+          <li><a class="footer-link" href="#">Size Guide</a></li>
+          <li><a class="footer-link" href="#">Care Instructions</a></li>
+        </ul>
+      </nav>
+
+      <!-- Newsletter -->
+      <div class="footer-newsletter">
+        <h3 class="footer-nav-title">Stay in the Loop</h3>
+        <p class="footer-newsletter-desc">
+          New colorways, exclusive deals, and hydration tips — straight to your
+          inbox.
+        </p>
+        <form
+          class="newsletter-form"
+          action="#"
+          method="post"
+          aria-label="Newsletter subscription form"
+          novalidate
+        >
+          <label class="visually-hidden" for="newsletter-email">
+            Email address for newsletter
+          </label>
+          <input
+            class="newsletter-input"
+            type="email"
+            id="newsletter-email"
+            name="email"
+            placeholder="your@email.com"
+            autocomplete="email"
+            aria-required="true"
+          />
+          <button class="btn btn-primary newsletter-btn" type="submit" aria-label="Subscribe to newsletter">
+            Subscribe
+          </button>
+        </form>
+      </div>
+
+    </div><!-- /.footer-container -->
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-container">
+        <p class="footer-copyright">
+          &copy; <span id="footer-year">2024</span> AquaPure. All rights reserved.
+        </p>
+        <nav class="footer-legal" aria-label="Legal links">
+          <a class="footer-legal-link" href="#">Privacy Policy</a>
+          <span aria-hidden="true">·</span>
+          <a class="footer-legal-link" href="#">Terms of Service</a>
+          <span aria-hidden="true">·</span>
+          <a class="footer-legal-link" href="#">Cookie Policy</a>
+        </nav>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- =======================================================================
+       SCRIPTS
+       Loaded as an ES module at the end of body for deferred parsing.
+       ======================================================================= -->
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>
